@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# raw / generated data (large, not source-controlled)
+data/raw/
+data/interim/
+data/processed/
+
+# node
+node_modules/
+dist/
+build/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
