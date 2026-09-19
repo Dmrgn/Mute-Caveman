@@ -1,7 +1,8 @@
 # Mute Caveman
 
-Visual ASR (lipreading) proof of concept: browser camera → facial landmarks →
-streaming transformer predicting visemes → LLM (Cerebras) reconstructs the sentence.
+Visual ASR (lipreading) proof of concept: phone browser camera → facial landmarks
+(on-device) → WebSocket → GPU server with a streaming transformer predicting visemes →
+LLM (Cerebras) reconstructs the sentence and it is pushed back to the phone.
 
 See [PLAN.md](PLAN.md) for the full design: architecture, data pipeline, and
 relationship to the [VALLR paper](https://arxiv.org/html/2503.21408v2) this is loosely
@@ -18,12 +19,13 @@ based on.
 - `data/interim/` — Whisper transcripts, MFA forced-alignment output
 - `data/processed/` — per-frame features + CTC training targets
 - `training/pipeline/` — transcription → forced alignment → phoneme/viseme mapping → dataset build
-- `training/model/` — model definition, training loop, TF.js export
-- `webapp/` — browser frontend (camera capture, MediaPipe feature extraction, TF.js inference, CTC decode, endpointing)
-- `backend/` — Cerebras LLM sentence-reconstruction service
+- `training/model/` — model definition, training loop, checkpoints
+- `webapp/` — browser frontend (camera capture, MediaPipe feature extraction, WebSocket client, display)
+- `backend/` — WebSocket inference server (model serving, CTC decode, endpointing, Cerebras client)
 - `docs/` — reference material (viseme table, etc.)
 
 ## Status
 
-Planning complete ([PLAN.md](PLAN.md)). Next up: the in-browser latency-gate
-prototype (confirm the model can hit ~10fps before training on real data).
+Planning complete ([PLAN.md](PLAN.md)). Next up: the streaming-gate prototype (confirm
+on-phone extraction, tunnel latency and server inference can sustain ~10fps before
+training on real data).
