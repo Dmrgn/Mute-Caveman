@@ -1,0 +1,7 @@
+numpy
+opencv-python-headless
+mediapipe
+matplotlib
+faster-whisper
+# torch (CPU wheel; no NVIDIA GPU here):
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cpu

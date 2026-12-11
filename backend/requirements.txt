@@ -1,0 +1,9 @@
+# torch (CPU wheel) is installed separately, see the Dockerfile:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+fastapi==0.141.1
+uvicorn==0.53.0
+python-multipart==0.0.32
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+mediapipe==1.0.1
+pronouncing==0.3.0
+freesolo-flash  # client for the fine-tuned LLM (Freesolo serving); optional, without it the server falls back to Cerebras few-shot

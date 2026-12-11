@@ -1,0 +1,24 @@
+model = "Qwen/Qwen3.5-4B"
+project = "4cfc4044-4de9-4002-aa03-bf616d1d309e"
+algorithm = "opd"   # on-policy distillation from a managed parasail teacher (default glm 5.2)
+
+[wandb]
+project = "lipctx"
+run_name = "env_lipctx_v1-opd"
+
+# Environment: upload this project folder with
+# `flash env push --project 4cfc4044-4de9-4002-aa03-bf616d1d309e --name my-env .`, then paste the returned id below.
+# the teacher and its parasail key are platform-managed; nothing to set up or export.
+[environment]
+id = ""
+
+[train]
+epochs = 1
+max_examples = 2  # rows to train on; the starter dataset has 2 (raise as your dataset grows)
+lora_rank = 32
+# teacher_model = "glm-5.2"   # teacher: glm-5.2 (default) | kimi-k3 |
+#                             # qwen3.5-397b-a17b | deepseek-v4-pro |
+#                             # qwen3-vl-235b
+#                             # (key stays managed)
+# GPU and HF artifacts are managed automatically by the platform: the GPU is
+# the cheapest fitting managed class, and artifacts live in a private environment-scoped repo.

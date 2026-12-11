@@ -1,0 +1,13 @@
+# Smoke test: LoRA SFT the smallest Qwen3.5 on the 30 viseme->sentence rows (same model/rows as freesolo).
+# Fine-tunes a pretrained LLM; no RL, no from-scratch training. Run: python train.py [--config configs/sft.toml]
+model = "Qwen/Qwen3.5-0.8B"
+
+# Reuses the freesolo rows ({"input": ..., "output": ...}); rebuild with training/freesolo/build_dataset.py.
+dataset = "../freesolo/dataset/train.jsonl"
+
+[train]
+epochs = 1
+batch_size = 8
+max_examples = 30
+lora_rank = 16
+learning_rate = 4e-5

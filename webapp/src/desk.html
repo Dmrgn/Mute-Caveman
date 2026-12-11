@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mute Caveman desk</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body class="desk">
+<main>
+  <header>
+    <strong>Mute Caveman</strong>
+    <span id="conn" class="conn">connecting…</span>
+  </header>
+  <p class="note">Record on the phone. The screenshot for context is taken here when the recording ends, so keep the app you type in visible and this window small or beside it.</p>
+  <section id="log" aria-live="polite"></section>
+</main>
+<template id="clip">
+  <article class="clip">
+    <p class="sentence"></p>
+    <p class="state"></p>
+    <button class="copy" type="button">Copy</button>
+    <details class="ctx"><summary>Screen context</summary><dl></dl></details>
+    <details class="cands"><summary>Candidates (best by the video first)</summary><ol></ol></details>
+    <details><summary>Phonemes and timing</summary><p class="phonemes"></p><p class="meta"></p></details>
+  </article>
+</template>
+<script src="desk.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Smoke test: SFT the smallest model on the 30 viseme->sentence rows. Cheap (~cents); run `--cost` to see.
+model = "Qwen/Qwen3.5-0.8B"
+algorithm = "sft"
+
+# Published with `flash env push --project <uuid> --name mute-caveman .`
+project = "b01312fd-b0bf-46d6-88d8-e4fe67226a24"
+
+[environment]
+id = "thundr/viseme/mute-caveman"
+
+[train]
+epochs = 1
+max_examples = 30
+lora_rank = 16
